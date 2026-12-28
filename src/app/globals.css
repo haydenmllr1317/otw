@@ -1,0 +1,259 @@
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/libre-baskerville-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/libre-baskerville-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/libre-baskerville-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: only light;
+  --background: #fff;
+  --foreground: #20201e;
+  --space: 1.5rem;
+  --reading-width: 65ch;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 100%;
+  background: var(--background);
+  color: var(--foreground);
+}
+body {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+main {
+  max-width: var(--reading-width);
+  margin-inline: auto;
+  padding: calc(3 * var(--space)) 1rem;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 1em;
+  line-height: inherit;
+  font-weight: 700;
+  margin: 0 0 var(--space);
+}
+p,
+ul,
+ol {
+  margin: 0 0 var(--space);
+}
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.site-header {
+  text-align: center;
+  margin-bottom: calc(2 * var(--space));
+}
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  align-items: baseline;
+}
+.site-header h1 {
+  margin-bottom: 1rem;
+}
+.site-header h1 a {
+  text-decoration: none;
+}
+.filter {
+  text-align: center;
+  margin-bottom: calc(2 * var(--space));
+}
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+input:not([type="checkbox"]),
+textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #787875;
+  background: var(--background);
+  border-radius: 0;
+  padding: 0.45rem 0.55rem;
+}
+input[type="file"] {
+  border: 0;
+  padding: 0.25rem 0;
+}
+select {
+  background: var(--background);
+  border: 1px solid #787875;
+  border-radius: 0;
+  padding: 0.35rem 0.5rem;
+}
+button {
+  background: var(--background);
+  border: 1px solid #787875;
+  border-radius: 0;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+label {
+  display: block;
+  margin-top: var(--space);
+  margin-bottom: 0.35rem;
+}
+label:first-child {
+  margin-top: 0;
+}
+form > button[type="submit"] {
+  margin-top: var(--space);
+}
+.text-button {
+  display: inline;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+.inline-form > button[type="submit"] {
+  margin: 0;
+}
+.inline-form .form-message {
+  display: block;
+  margin-top: 0.5rem;
+}
+.field-help,
+.secondary,
+.byline,
+.paper-controls {
+  font-size: 0.875rem;
+}
+.field-help {
+  margin: 0.35rem 0 1rem;
+}
+.metadata-button {
+  margin-bottom: 0.5rem;
+}
+.form-message {
+  margin: var(--space) 0 0;
+}
+.checkbox-label {
+  display: inline-block;
+  margin: 0 0 0 1rem;
+}
+.paper h2 {
+  margin-bottom: 0.5rem;
+}
+.paper .byline {
+  margin-bottom: 0.5rem;
+}
+.paper .authors {
+  margin-bottom: var(--space);
+}
+.paper-description p:last-child {
+  margin-bottom: 0;
+}
+.paper-description {
+  margin-bottom: var(--space);
+}
+.paper-description h3 {
+  margin: var(--space) 0 0.5rem;
+}
+.paper-description blockquote {
+  margin: var(--space) 1rem;
+  font-style: italic;
+}
+.paper-description pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.paper-description code {
+  font-size: 1em;
+}
+ul,
+ol {
+  padding-inline-start: 1.5rem;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #cececa;
+  margin: calc(2 * var(--space)) 0;
+}
+.paper-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space);
+  margin-top: calc(2 * var(--space));
+}
+.empty {
+  text-align: center;
+}
+.admin-list {
+  list-style: none;
+  padding: 0;
+}
+.admin-list li {
+  margin: var(--space) 0;
+  overflow-wrap: anywhere;
+}
+.admin-list form {
+  margin-left: 1rem;
+}
+.status-note {
+  margin-bottom: var(--space);
+}
+@media print {
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .site-header nav,
+  .filter,
+  .paper-controls,
+  .pagination {
+    display: none;
+  }
+}
