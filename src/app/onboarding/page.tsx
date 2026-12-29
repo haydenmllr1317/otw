@@ -5,7 +5,7 @@ import { viewer } from "../../lib/backend";
 export default async function Onboarding() {
   const actor = await viewer();
   if (!actor) redirect("/sign-in");
-  if (actor.profile?.status === "active") redirect("/");
+  if (actor.profile?.status === "active") redirect("/submit");
   return (
     <main>
       <Header actor={actor} />

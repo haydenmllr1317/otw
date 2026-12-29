@@ -50,7 +50,7 @@ Stop the development server before starting production on the same port. Environ
    <a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=magiclink">Sign in</a>
    ```
 
-   The app always supplies `/auth/confirm` as `redirectTo`. These templates deliver a token hash to the server callback; the default fragment-based confirmation template is not this app's sign-in flow. Disable email-provider link tracking, which can rewrite authentication links.
+   The app always supplies `/auth/confirm` as `redirectTo`. The callback supports both these token-hash templates and Supabase’s default fragment-based email links. It requires a confirmation click before establishing the session, removes credentials from browser history, and then opens onboarding. Custom templates are optional. Disable email-provider link tracking, which can rewrite authentication links.
 6. Configure email delivery. Supabase's built-in email service is restricted to project-team addresses and is not sufficient for inviting arbitrary friends. Supply an existing suitable SMTP service in Supabase's Auth settings before inviting friends; verify its current free allowance. No paid provider or domain is provisioned by this project. See [Supabase SMTP guidance](https://supabase.com/docs/guides/auth/auth-smtp).
 7. Copy the project URL and publishable key to `.env.local`. Put the server-only secret/service-role key in `SUPABASE_SERVICE_ROLE_KEY`. Never expose that value in screenshots, chat, browser code, or Git. `MAX_PDF_MB` defaults to 20 and may be lowered. `ARXIV_CONTACT` is optional descriptive contact information for arXiv requests, not a credential.
 
@@ -108,3 +108,6 @@ Once Vercel assigns the final URL, replace the personal homepage's plain `paper 
 ```
 
 The content uses plain text/Markdown, ordinary URLs, timestamps, and PDF files. Keep migrations and the lockfile in Git. Back up Postgres records and actual Storage objects together outside Git; a database export includes file paths, not PDF bytes. Preserve UUID paths when restoring into a new project, and treat private invitation/Auth exports as private data. Supabase Auth migration and account recovery require separate provider-aware handling; copying public profile rows is not an account backup.
+
+## Navigation
+The public feed header has only Submit. Submit prompts sign-in when needed and returns to the submission form after verification/onboarding. The existing administrator route remains available directly at `/admin`. Public feed and PDF access are unchanged.

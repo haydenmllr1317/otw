@@ -419,7 +419,8 @@ test("chronological pagination is applied after contributor filtering", async ()
     new Set([...first.rows.slice(0, 10), ...next.rows].map((r) => r.id)).size,
     12,
   );
-  assert.equal(first.rows[0].title, "Paper 23");
+  // Inserts can share a timestamp; UUID breaks ties rather than insertion order.
+  assert.ok(first.rows.every(row => Number(row.title.split(" ")[1]) % 2 === 1));
 });
 
 test("arXiv requests are coordinated and restricted to active contributors", async () => {

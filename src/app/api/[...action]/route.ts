@@ -80,8 +80,22 @@ async function handle(request: NextRequest, context: Context) {
           emailRedirectTo: `${siteUrl()}/auth/confirm`,
         },
       });
-      if (error)
+      if (error) {
         console.error("Sign-in email request:", error.code ?? "delivery error");
+        if (error.status === 429) {
+          return NextResponse.json(
+            { error: "Email sending is temporarily rate-limited. Please wait before trying again; repeated requests will not send a link." },
+            { status: 429 },
+          );
+        }
+        if (!error.status || error.status >= 500) {
+          return NextResponse.json(
+            { error: "The sign-in email could not be sent. Please try again later." },
+            { status: 503 },
+          );
+        }
+        // Keep account-existence and invitation errors indistinguishable.
+      }
       return NextResponse.json({
         message: "If this address is invited, a sign-in link is on its way.",
       });
@@ -109,7 +123,7 @@ async function handle(request: NextRequest, context: Context) {
         error,
         "This account cannot be activated. Check your invitation.",
       );
-      return NextResponse.json({ redirect: "/" });
+      return NextResponse.json({ redirect: "/submit" });
     }
     if (method === "POST" && path === "arxiv") {
       await requireMember();
