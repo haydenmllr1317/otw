@@ -12,3 +12,10 @@ test("callback rejects incomplete and error links without echoing URL data",()=>
   const result=parse(suffix);assert.equal(result.kind,"invalid");assert.ok(!result.message.includes("secret"));
  }
 });
+
+test("expired-link errors identify Supabase without blaming the email provider", () => {
+ const expired=parse("#error=access_denied&error_code=otp_expired&error_description=secret");
+ assert.match(expired.message,/expired or was already used/);
+ assert.doesNotMatch(expired.message,/email provider|secret/);
+ const other=parse("?error=access_denied");assert.match(other.message,/Supabase could not verify/);
+});
