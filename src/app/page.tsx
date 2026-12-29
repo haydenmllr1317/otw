@@ -1,3 +1,4 @@
+import EntryActions from "../components/entry-actions";
 import Header from "../components/header";
 import Filter from "../components/filter";
 import PaperDescription from "../components/paper-description";
@@ -71,7 +72,29 @@ export default async function Home({
         </p>
       ) : (
         entries.map((paper, i) => (
-          <div key={paper.id}>
+          <EntryActions
+            key={paper.id}
+            enabled={Boolean(
+              actor?.verified &&
+              actor.profile?.status === "active" &&
+              (paper.contributor_id === actor.id ||
+                actor.profile.role === "admin"),
+            )}
+            actions={
+              <div className="paper-controls">
+                {paper.contributor_id === actor?.id && (
+                  <a href={`/submissions/${paper.id}/edit`}>Edit</a>
+                )}
+                <ActionForm
+                  endpoint={`/api/submissions/${paper.id}`}
+                  method="DELETE"
+                  label="Delete"
+                  confirm="Delete this submission and its notes?"
+                  inline
+                />
+              </div>
+            }
+          >
             {i > 0 && <hr />}
             <article className="paper">
               <p className="byline">
@@ -101,28 +124,12 @@ export default async function Home({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Notes / annotations (PDF)
+                    Notes
                   </a>
                 </p>
               )}
-              {actor?.profile?.status === "active" &&
-                (paper.contributor_id === actor.id ||
-                  actor.profile.role === "admin") && (
-                  <div className="paper-controls">
-                    {paper.contributor_id === actor.id && (
-                      <a href={`/submissions/${paper.id}/edit`}>Edit</a>
-                    )}
-                    <ActionForm
-                      endpoint={`/api/submissions/${paper.id}`}
-                      method="DELETE"
-                      label="Delete"
-                      confirm="Delete this submission and its notes?"
-                      inline
-                    />
-                  </div>
-                )}
             </article>
-          </div>
+          </EntryActions>
         ))
       )}
       {!unavailable && (query.page > 1 || hasNext) && (

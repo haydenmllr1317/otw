@@ -1,6 +1,6 @@
 # Paper of the Week
 
-An independent, public reading feed with invitation-only posting. Next.js, TypeScript, plain CSS, Supabase Auth/Postgres/Storage. It shares the personal website's Libre Baskerville, 17px text, white background, near-black text, and narrow column; it has no personal-site branding or source imports.
+An independent, public reading feed with invitation-only posting. Next.js, TypeScript, plain CSS, Supabase Auth/Postgres/Storage. It uses Space Grotesk, 17px body text, a white background, near-black text, and a narrow column; it has its own OTW identity and no cross-repository source imports.
 
 ## Current status
 
@@ -111,3 +111,16 @@ The content uses plain text/Markdown, ordinary URLs, timestamps, and PDF files. 
 
 ## Navigation
 The public feed header has only Submit. Submit prompts sign-in when needed and returns to the submission form after verification/onboarding. The existing administrator route remains available directly at `/admin`. Public feed and PDF access are unchanged.
+
+## Entry controls
+
+Owners can right-click an entry (or press and hold on touchscreens) to open Edit and Delete. Administrators can delete other contributors’ entries. Keyboard users can focus an entry and press Shift+F10; Escape closes the menu. Deletion still requires confirmation. The contributor filter is a native select styled as small, underlined text. Admin is available at `/admin`.
+
+Verified, active administrators can right-click anywhere to open **Invite someone**, which leads to the existing invitation form. Right-clicking posts shows only their Edit/Delete actions; the invitation shortcut is available outside posts. Access is determined by the per-app database role, never a username or email check.
+
+## OTW visual identity and atomic emblem
+The visible masthead is OTW in Space Grotesk, with Paper of the Week retained in metadata and its accessible link name. Header and feed share the left edge. Only the monochromatic atom emblem animates. Configurations, minimum-distance assignment, continuous-path validation, sequencing, and SVG rendering are separate modules under src/lib/atoms and src/components. The matching and collision-checking algorithms are adapted locally from the personal site's atom implementation; there is no cross-repository runtime dependency.
+
+The Bloch sphere and bank each contain 62 persistent atoms. Each holds for 3.5 seconds and rearranges over 2 seconds, for an 11-second loop. All motion is checked analytically for minimum pairwise separation over the complete interpolation interval (including stationary atoms), with smooth acceleration/deceleration. Return motion reverses the validated paths, preserving identity at loop closure. No opacity animation or spawning is used. Playback pauses offscreen or in a hidden tab; reduced motion displays the initial sphere.
+
+To add a discipline, append an equal-count configuration in configurations.ts. The generic sequence tours configurations forward and back along validated paths; unsafe plans fail explicitly. Geometry changes require rerunning tests. No database objects or contributor workflows are changed by this identity update.

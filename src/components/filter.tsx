@@ -17,7 +17,7 @@ export default function Filter({
           : "/";
       }}
     >
-      <option value="">All disciplines</option>
+      <option value="">All Topics</option>
       {contributors.map((p) => (
         <option key={p.id} value={p.id}>
           {p.username} - {p.discipline}

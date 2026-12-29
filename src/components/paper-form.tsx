@@ -44,7 +44,7 @@ export default function PaperForm({
       setUrl(result.url);
       setTitle(result.title);
       setAuthors(result.authors);
-      setMessage("Title and authors retrieved. You can edit them below.");
+      setMessage("");
     } catch (e) {
       setError(
         e instanceof Error
@@ -118,7 +118,7 @@ export default function PaperForm({
   return (
     <form onSubmit={submit}>
       <label htmlFor="paper-url">
-        Paper URL <span className="secondary">(optional)</span>
+        arXiv URL or identifier <span className="secondary">(optional)</span>
       </label>
       <input
         id="paper-url"
@@ -127,11 +127,7 @@ export default function PaperForm({
         maxLength={2048}
         autoComplete="off"
         disabled={pending || metadataPending}
-        aria-describedby="url-help"
       />
-      <p id="url-help" className="field-help">
-        arXiv link, identifier, or another paper URL.
-      </p>
       <button
         type="button"
         className="text-button metadata-button"
@@ -167,13 +163,9 @@ export default function PaperForm({
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         disabled={pending}
-        aria-describedby="description-help"
       />
-      <p id="description-help" className="field-help">
-        Your notes in plain text or basic Markdown. Line breaks are preserved.
-      </p>
       <label htmlFor="paper-notes">
-        Notes / annotations <span className="secondary">(PDF, optional)</span>
+        Notes <span className="secondary">(PDF, optional)</span>
       </label>
       <input
         id="paper-notes"
@@ -184,7 +176,7 @@ export default function PaperForm({
         aria-describedby="notes-help"
       />
       <p id="notes-help" className="field-help">
-        Up to {maxBytes / 1024 / 1024} MB. Uploaded notes will be public.
+        Up to {maxBytes / 1024 / 1024} MB.
       </p>
       {notes && (
         <p>

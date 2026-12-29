@@ -1,36 +1,15 @@
-@font-face {
-  font-family: "Libre Baskerville";
-  src: url("/fonts/libre-baskerville-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Libre Baskerville";
-  src: url("/fonts/libre-baskerville-latin-400-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Libre Baskerville";
-  src: url("/fonts/libre-baskerville-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 :root {
   color-scheme: only light;
   --background: #fff;
   --foreground: #20201e;
   --space: 1.5rem;
-  --reading-width: 65ch;
+  --reading-width: 44rem;
 }
 * {
   box-sizing: border-box;
 }
 html {
-  font-family: "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-space-grotesk), Arial, sans-serif;
   font-size: 100%;
   background: var(--background);
   color: var(--foreground);
@@ -72,13 +51,13 @@ a {
   outline-offset: 4px;
 }
 .site-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: calc(2 * var(--space));
 }
 .site-header nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.75rem 1.5rem;
   align-items: baseline;
 }
@@ -88,9 +67,12 @@ a {
 .site-header h1 a {
   text-decoration: none;
 }
+.site-header:has(+ .filter) {
+  margin-bottom: 0.75rem;
+}
 .filter {
-  text-align: center;
-  margin-bottom: calc(2 * var(--space));
+  text-align: left;
+  margin-bottom: 2rem;
 }
 input,
 textarea,
@@ -256,4 +238,84 @@ hr {
   .pagination {
     display: none;
   }
+}
+
+.filter select {
+  display: block;
+  margin-inline: 0;
+  text-align: left;
+  text-align-last: left;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0.1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.entry-action-menu {
+  position: fixed;
+  z-index: 20;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 0.7rem 1rem;
+  outline: 1px solid #cececa;
+  max-width: calc(100vw - 16px);
+}
+.entry-action-menu .paper-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+}
+@media print {
+  .entry-action-menu {
+    display: none;
+  }
+}
+
+.site-surface {
+  min-height: 100svh;
+}
+
+.masthead {
+  font-size: clamp(2.75rem, 8vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.masthead a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  text-decoration: none;
+}
+.atomic-emblem {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 1em;
+}
+.paper h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+.paper .authors,
+.paper-description {
+  font-weight: 400;
+}
+.paper-description {
+  line-height: 1.7;
+}
+.byline,
+.secondary {
+  color: #666662;
+}
+.site-header nav,
+.filter,
+.pagination {
+  font-size: 0.9375rem;
+  font-weight: 400;
 }
