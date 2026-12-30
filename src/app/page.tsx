@@ -41,6 +41,14 @@ export default async function Home({
       request,
     ]);
     unavailable = Boolean(profiles.error || result.error);
+    for (const [resource, response] of [["profiles", profiles], ["submissions", result]] as const) {
+      if (response.error) console.error("OTW feed query failed", {
+        resource,
+        status: response.status,
+        code: response.error.code,
+        message: response.error.message,
+      });
+    }
     contributors = profiles.data ?? [];
     papers = (result.data ?? []) as unknown as Submission[];
   }
