@@ -1,9 +1,8 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { createBrowserClient } from "@supabase/ssr";
-import { publicUrl, publicKey } from "../lib/public-config";
-import { arxivId, submission } from "../lib/validation";
+import { browserClient } from "../lib/browser-client";
+import { submission } from "../lib/validation";
 import type { Submission } from "../lib/types";
 export default function PaperForm({
   existing,
@@ -38,13 +37,13 @@ export default function PaperForm({
   async function metadata() {
     setMetadataPending(true);
     setError("");
-    setMessage("Retrieving arXiv details…");
+    setMessage("Retrieving details…");
     try {
-      const result = await api("/api/arxiv", { url });
+      const result = await api("/api/metadata", { url });
       setUrl(result.url);
-      setTitle(result.title);
-      setAuthors(result.authors);
-      setMessage("");
+      if (result.title) setTitle(result.title);
+      if (result.authors) setAuthors(result.authors);
+      setMessage(result.title && result.authors ? "" : "Some details were unavailable. Complete the remaining fields manually.");
     } catch (e) {
       setError(
         e instanceof Error
@@ -80,7 +79,7 @@ export default function PaperForm({
           size: file.size,
         });
         setMessage("Uploading notes…");
-        const client = createBrowserClient(publicUrl, publicKey);
+        const client = browserClient();
         const { error } = await client.storage
           .from("pending-notes")
           .uploadToSignedUrl(upload.path, upload.token, file, {
@@ -118,7 +117,7 @@ export default function PaperForm({
   return (
     <form onSubmit={submit}>
       <label htmlFor="paper-url">
-        arXiv URL or identifier <span className="secondary">(optional)</span>
+        Article URL or arXiv identifier <span className="secondary">(optional)</span>
       </label>
       <input
         id="paper-url"
@@ -132,9 +131,9 @@ export default function PaperForm({
         type="button"
         className="text-button metadata-button"
         onClick={metadata}
-        disabled={!arxivId(url) || pending || metadataPending}
+        disabled={!url.trim() || pending || metadataPending}
       >
-        {metadataPending ? "Retrieving…" : "Retrieve arXiv details"}
+        {metadataPending ? "Retrieving…" : "Retrieve details"}
       </button>
       <label htmlFor="paper-title">Title</label>
       <input

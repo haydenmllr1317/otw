@@ -1,3 +1,4 @@
+import SessionRefresh from "../components/session-refresh";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { localOriginScript } from "../lib/local-origin";
@@ -38,6 +39,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
         )}
       </head>
       <body>
+        <SessionRefresh />
         <AdminActions enabled={administrator}>{children}</AdminActions>
       </body>
     </html>

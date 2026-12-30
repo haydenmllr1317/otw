@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { createBrowserClient } from "@supabase/ssr";
-import { publicUrl, publicKey } from "../../../lib/public-config";
+import { browserClient } from "../../../lib/browser-client";
 import { callbackCredentials } from "../../../lib/auth-callback";
 
 export default function ConfirmSignIn() {
@@ -25,9 +24,7 @@ export default function ConfirmSignIn() {
     setPending(true);
     setError("");
     try {
-      const client = createBrowserClient(publicUrl, publicKey, {
-        auth: { detectSessionInUrl: false },
-      });
+      const client = browserClient();
       const input = credentials.current;
       if (input.kind === "invalid") throw new Error(input.message);
       const result =

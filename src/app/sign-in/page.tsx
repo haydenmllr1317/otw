@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Header from "../../components/header";
 import ActionForm from "../../components/action-form";
 import { viewer } from "../../lib/backend";
@@ -7,6 +8,8 @@ export default async function SignIn({
   searchParams: Promise<{ expired?: string }>;
 }) {
   const actor = await viewer();
+  if (actor?.verified && actor.profile?.status === "active") redirect("/submit");
+  if (actor?.verified && actor.profile?.status === "invited") redirect("/onboarding");
   const { expired } = await searchParams;
   return (
     <main>

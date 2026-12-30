@@ -16,6 +16,8 @@ import {
   uuid,
 } from "../../../lib/validation";
 import { maxPdfBytes, uploadMetadata } from "../../../lib/pdf";
+import { retrieveArticle } from "../../../lib/article-metadata";
+import { arxivId } from "../../../lib/validation";
 import { retrieveArxiv } from "../../../lib/arxiv";
 import {
   cleanupFiles,
@@ -125,7 +127,7 @@ async function handle(request: NextRequest, context: Context) {
       );
       return NextResponse.json({ redirect: "/submit" });
     }
-    if (method === "POST" && path === "arxiv") {
+    if (method === "POST" && (path === "metadata" || path === "arxiv")) {
       await requireMember();
       const client = await userBackend();
       const { data: allowed, error: gateError } =
@@ -137,17 +139,17 @@ async function handle(request: NextRequest, context: Context) {
         );
       if (!allowed)
         throw new InputError(
-          "Please wait a few seconds before another arXiv lookup.",
+          "Please wait a few seconds before another metadata lookup.",
           429,
         );
       try {
         return NextResponse.json(
-          await retrieveArxiv(text(input.url, "Paper URL", 2048)),
+          await (arxivId(String(input.url ?? "")) ? retrieveArxiv : retrieveArticle)(text(input.url, "Article URL", 2048)),
         );
       } catch (error) {
         if (error instanceof InputError) throw error;
         throw new InputError(
-          "arXiv could not be reached. You can enter the title and authors manually.",
+          "The article could not be reached. You can enter the title and authors manually.",
           502,
         );
       }
