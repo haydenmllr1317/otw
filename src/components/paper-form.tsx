@@ -117,7 +117,7 @@ export default function PaperForm({
   return (
     <form onSubmit={submit}>
       <label htmlFor="paper-url">
-        Article URL or arXiv identifier <span className="secondary">(optional)</span>
+        arXiv or other site <span className="secondary">(optional)</span>
       </label>
       <input
         id="paper-url"
@@ -133,7 +133,7 @@ export default function PaperForm({
         onClick={metadata}
         disabled={!url.trim() || pending || metadataPending}
       >
-        {metadataPending ? "Retrieving…" : "Retrieve details"}
+        {metadataPending ? "Retrieving…" : "Retrieve site details"}
       </button>
       <label htmlFor="paper-title">Title</label>
       <input
