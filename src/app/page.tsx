@@ -50,7 +50,15 @@ export default async function Home({
     `/?${new URLSearchParams({ ...(query.contributor ? { contributor: query.contributor } : {}), page: String(page) })}`;
   return (
     <main>
-      <Header actor={actor} home />
+      <Header
+        actor={actor}
+        home
+        discipline={
+          contributors.find(
+            (contributor) => contributor.id === query.contributor,
+          )?.discipline
+        }
+      />
       <div className="filter">
         <Filter contributors={contributors} value={query.contributor} />
       </div>

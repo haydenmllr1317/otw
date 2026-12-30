@@ -3,9 +3,11 @@ import AtomicEmblem from "./atomic-emblem";
 import type { Profile } from "../lib/types";
 export default function Header({
   home = false,
+  discipline,
 }: {
   actor: { profile: Profile | null } | null;
   home?: boolean;
+  discipline?: string | null;
 }) {
   return (
     <header className="site-header">
@@ -15,7 +17,7 @@ export default function Header({
           aria-label="Paper of the Week"
           aria-current={home ? "page" : undefined}
         >
-          <AtomicEmblem />
+          <AtomicEmblem discipline={discipline} />
           <span aria-hidden="true">OTW</span>
         </Link>
       </h1>

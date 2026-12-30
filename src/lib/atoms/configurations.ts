@@ -60,3 +60,18 @@ export const CONFIGURATIONS: readonly Configuration[] = [
   { id: "quantum", label: "Bloch sphere", points: quantum() },
   { id: "banking", label: "Classical bank", points: banking() },
 ];
+
+// Topic aliases select a fixed emblem; an unfiltered feed uses the full tour.
+export function configurationForDiscipline(
+  discipline?: string | null,
+): Configuration | null {
+  const topic = discipline?.trim().toLowerCase() ?? "";
+  const id = /^quantum\b/.test(topic)
+    ? "quantum"
+    : /^(bank(?:ing)?|finance)\b/.test(topic)
+      ? "banking"
+      : null;
+  return (
+    CONFIGURATIONS.find((configuration) => configuration.id === id) ?? null
+  );
+}

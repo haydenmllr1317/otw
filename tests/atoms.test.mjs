@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   CONFIGURATIONS,
+  configurationForDiscipline,
   RADIUS,
   MIN_SEPARATION,
   SIZE,
@@ -120,4 +121,18 @@ test("configuration coordinates use stable precision for server/browser hydratio
       assert.equal(p.x, Number(p.x.toFixed(6)));
       assert.equal(p.y, Number(p.y.toFixed(6)));
     }
+});
+
+test("filtered topics select their fixed emblem while All Topics retains the tour", () => {
+  for (const topic of [
+    "Quantum",
+    " quantum physics ",
+    "QUANTUM INFORMATION",
+    "quantum-science",
+  ])
+    assert.equal(configurationForDiscipline(topic)?.id, "quantum");
+  for (const topic of ["Banking", "bank", "Finance"])
+    assert.equal(configurationForDiscipline(topic)?.id, "banking");
+  for (const topic of [null, undefined, "", "Mathematics"])
+    assert.equal(configurationForDiscipline(topic), null);
 });
