@@ -1,3 +1,4 @@
+import { inviteContributor } from "../../../lib/invite";
 import { NextResponse, type NextRequest } from "next/server";
 import {
   adminBackend,
@@ -302,29 +303,7 @@ async function handle(request: NextRequest, context: Context) {
           error,
           "This person has already joined, or the invitation could not be created.",
         );
-        const service = adminBackend();
-        const { data, error: inviteError } =
-          await service.auth.admin.inviteUserByEmail(address, {
-            redirectTo: `${siteUrl()}/auth/confirm`,
-          });
-        if (inviteError || !data.user) {
-          await service
-            .from("invitations")
-            .update({ delivery_error: inviteError?.code ?? "delivery_failed" })
-            .eq("id", invitation);
-          throw new InputError(
-            "The invitation could not be sent. Check email delivery and try again.",
-            502,
-          );
-        }
-        const { error: bindError } = await service.rpc("bind_invitation", {
-          p_invitation: invitation,
-          p_user: data.user.id,
-        });
-        databaseError(
-          bindError,
-          "The invitation was sent but could not be activated. Retry this invitation.",
-        );
+        await inviteContributor(adminBackend(), address, invitation, `${siteUrl()}/auth/confirm`);
         return NextResponse.json({
           message: "Invitation sent.",
           refresh: true,
