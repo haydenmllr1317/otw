@@ -48,6 +48,7 @@ before(async () => {
       "utf8",
     ),
   );
+  await db.exec(await readFile(new URL("../supabase/migrations/202701010001_owner_only_submission_deletion.sql", import.meta.url), "utf8"));
   for (const [name, id] of Object.entries(ids)) {
     await db.query(
       "insert into auth.users(id,email,email_confirmed_at) values($1,$2,$3)",
@@ -135,7 +136,7 @@ test("posting requires a verified, active invited contributor; timestamps are da
   assert.ok(publicRead.rows.length > 0);
 });
 
-test("owners alone edit; administrators can delete; revocation immediately blocks stale sessions", async () => {
+test("owners alone edit and delete, including administrators; revocation immediately blocks stale sessions", async () => {
   const {
     rows: [paper],
   } = await as(
@@ -200,7 +201,9 @@ test("owners alone edit; administrators can delete; revocation immediately block
     "delete from public.submissions where id=$1 returning id",
     [paper.id],
   );
-  assert.equal(removed.rows.length, 1);
+  assert.equal(removed.rows.length, 0);
+  const ownerRemoved = await as("authenticated", ids.alice, "delete from public.submissions where id=$1 returning id", [paper.id]);
+  assert.equal(ownerRemoved.rows.length, 1);
 });
 
 test("onboarding is bound to verified email and username uniqueness is case insensitive", async () => {
@@ -439,4 +442,34 @@ test("arXiv requests are coordinated and restricted to active contributors", asy
     "select public.claim_arxiv_lookup() allowed",
   );
   assert.equal(second.rows[0].allowed, false);
+});
+
+test("other members, admins and unverified accounts cannot delete a submission or queue its PDF for cleanup", async () => {
+  const { rows: [upload] } = await as("authenticated", ids.alice, "select * from public.reserve_note_upload(100)");
+  await as("service_role", null, "update public.note_uploads set status='validated' where id=$1", [upload.id]);
+  const { rows: [paper] } = await as("authenticated", ids.alice,
+    "insert into public.submissions(contributor_id,title,authors,description,pdf_path) values($1,'Owned paper','Author','Notes',$2) returning id", [ids.alice, upload.path]);
+  for (const id of [ids.admin, ids.pending, ids.bob, ids.revoked, ids.unverified, ids.outsider]) {
+    const result = await as("authenticated", id, "delete from public.submissions where id=$1 returning id", [paper.id]);
+    assert.equal(result.rows.length, 0);
+  }
+  await denied(() => as("anon", null, "delete from public.submissions where id=$1", [paper.id]));
+  assert.equal((await as("anon", null, "select id from public.submissions where id=$1", [paper.id])).rows.length, 1);
+  assert.equal((await db.query("select path from public.file_deletions where path=$1", [upload.path])).rows.length, 0);
+  const removed = await as("authenticated", ids.alice, "delete from public.submissions where id=$1 returning id", [paper.id]);
+  assert.equal(removed.rows.length, 1);
+  assert.equal((await db.query("select path from public.file_deletions where path=$1", [upload.path])).rows.length, 1);
+});
+test("a broad permissive delete policy cannot override ownership; admins can delete their own submissions", async () => {
+  await db.exec("create policy temporary_broad_delete on public.submissions for delete to authenticated using (true)");
+  try {
+    const insert = "insert into public.submissions(contributor_id,title,authors,description) values($1,'Owned','Author','Notes') returning id";
+    const { rows: [other] } = await as("authenticated", ids.alice, insert, [ids.alice]);
+    const blocked = await as("authenticated", ids.admin, "delete from public.submissions where id=$1 returning id", [other.id]);
+    assert.equal(blocked.rows.length, 0);
+    const { rows: [own] } = await as("authenticated", ids.admin, insert, [ids.admin]);
+    const removed = await as("authenticated", ids.admin, "delete from public.submissions where id=$1 returning id", [own.id]);
+    assert.equal(removed.rows.length, 1);
+  } finally { await db.exec("drop policy temporary_broad_delete on public.submissions"); }
+  await db.exec(await readFile(new URL("../supabase/migrations/202701010001_owner_only_submission_deletion.sql", import.meta.url), "utf8"));
 });

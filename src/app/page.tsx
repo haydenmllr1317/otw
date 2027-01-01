@@ -93,10 +93,9 @@ export default async function Home({
             enabled={Boolean(
               actor?.verified &&
               actor.profile?.status === "active" &&
-              (paper.contributor_id === actor.id ||
-                actor.profile.role === "admin"),
+              paper.contributor_id === actor.id,
             )}
-            actions={
+            actions={paper.contributor_id === actor?.id ? (
               <div className="paper-controls">
                 {paper.contributor_id === actor?.id && (
                   <a href={`/submissions/${paper.id}/edit`}>Edit</a>
@@ -109,7 +108,7 @@ export default async function Home({
                   inline
                 />
               </div>
-            }
+            ) : null}
           >
             {i > 0 && <hr />}
             <article className="paper">

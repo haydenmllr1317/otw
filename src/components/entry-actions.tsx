@@ -68,6 +68,7 @@ export default function EntryActions({
       aria-keyshortcuts={enabled ? "Shift+F10" : undefined}
       aria-haspopup={enabled ? "dialog" : undefined}
       onContextMenu={(e) => {
+        if (!siteWide) e.stopPropagation();
         if (enabled) {
           e.preventDefault();
           e.stopPropagation();
@@ -76,6 +77,8 @@ export default function EntryActions({
         }
       }}
       onKeyDown={(e) => {
+        if (!siteWide && (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")))
+          e.stopPropagation();
         if (
           enabled &&
           (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10"))
@@ -87,6 +90,7 @@ export default function EntryActions({
         }
       }}
       onPointerDown={(e) => {
+        if (!siteWide && e.pointerType === "touch") e.stopPropagation();
         if (
           !enabled ||
           e.pointerType !== "touch" ||

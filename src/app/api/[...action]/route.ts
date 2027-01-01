@@ -217,12 +217,8 @@ async function handle(request: NextRequest, context: Context) {
         if (error || !data) throw new InputError("Submission not found.", 404);
         existing = data;
       }
-      if (
-        existing &&
-        existing.contributor_id !== actor.id &&
-        !(method === "DELETE" && actor.profile?.role === "admin")
-      )
-        throw new InputError("You can edit only your own submissions.", 403);
+      if (existing && existing.contributor_id !== actor.id)
+        throw new InputError("You can edit or delete only your own submissions.", 403);
       if (method === "DELETE") {
         const { error } = await client
           .from("submissions")

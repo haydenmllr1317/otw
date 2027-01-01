@@ -7,3 +7,5 @@ Use self-hosted Space Grotesk via next/font/google, white background, near-black
 Public reading includes published PDF notes. Posting requires an email-verified invitation and active database membership. Never put email addresses in public profile queries, secrets in browser bundles, or authority in user-editable metadata. All privilege checks must hold at the database boundary. PDF uploads go to private staging before server validation and publication. Keep SQL migrations and tests alongside the app.
 
 Run lint, type checking, tests, and a production build for functional changes. Distinguish local PostgreSQL tests and mocked service tests from live Supabase/Auth/Storage/email/deployment verification. Never claim a remote feature works without testing it. Keep .env.local and credentials out of Git. Read README.md for setup and current verification limits.
+
+Only a submission's contributor may delete it, including when the viewer is an administrator. Enforce this in the menu, API, and database policies. Preserve public reading and attached-PDF cleanup on owner deletion.
